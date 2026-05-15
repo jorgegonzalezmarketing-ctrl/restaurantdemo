@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAZAN · Cocina de Autor · Santiago</title>
+  <meta name="description" content="KAZAN — Restaurante de cocina de autor en Santiago. Ingredientes frescos, experiencias únicas y sabores que no olvidarás. Reserva tu mesa hoy." />
+  <meta name="keywords" content="restaurante santiago, cocina de autor, reservar mesa, gastronomía premium" />
+  <meta property="og:title" content="KAZAN · Cocina de Autor" />
+  <meta property="og:description" content="Una experiencia gastronómica que va más allá del sabor." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0d0b09;
+      --charcoal: #1a1714;
+      --warm-dark: #211d19;
+      --orange: #d4622a;
+      --orange-light: #e07a45;
+      --cream: #f5efe6;
+      --cream-dark: #e8ddd0;
+      --gold: #c9a96e;
+      --gold-light: #dfc08a;
+      --white: #faf8f5;
+      --text-muted: #9a8f84;
+      --red-dark: #8b2020;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1.5rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    nav.scrolled {
+      background: rgba(13, 11, 9, 0.92);
+      backdrop-filter: blur(20px);
+      padding: 1rem 3rem;
+      border-bottom: 1px solid rgba(201, 169, 110, 0.15);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.15em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none;
+    }
+    .nav-links a {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cream-dark);
+      text-decoration: none;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px; background: var(--orange);
+      transform: scaleX(0); transition: transform 0.3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta {
+      background: var(--orange);
+      color: var(--white) !important;
+      padding: 0.6rem 1.4rem;
+      border-radius: 2px;
+      font-weight: 500 !important;
+      letter-spacing: 0.08em !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover { background: var(--orange-light) !important; color: var(--white) !important; }
+
+    /* HAMBURGER */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      background: none; border: none; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2px;
+      background: var(--white); border-radius: 2px;
+      transition: all 0.35s;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(13, 11, 9, 0.97); backdrop-filter: blur(20px);
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem; font-weight: 300;
+      color: var(--cream); text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--orange); }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; height: 100vh; min-height: 600px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&auto=format&fit=crop&q=80');
+      background-size: cover; background-position: center;
+      transform: scale(1.05);
+      transition: transform 8s ease;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(13,11,9,0.82) 0%,
+        rgba(33,29,25,0.65) 50%,
+        rgba(139,32,32,0.25) 100%
+      );
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      text-align: center; max-width: 820px;
+      padding: 0 2rem;
+    }
+    .hero-pretitle {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem; font-weight: 400;
+      letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.9s 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 300; line-height: 0.95;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+      opacity: 0; transform: translateY(30px);
+      animation: fadeUp 1s 0.5s forwards;
+    }
+    .hero-title em {
+      font-style: italic; color: var(--orange);
+      font-weight: 300;
+    }
+    .hero-subtitle {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 300; line-height: 1.7;
+      color: rgba(245,239,230,0.75);
+      margin: 1.8rem 0 2.8rem;
+      max-width: 520px; margin-left: auto; margin-right: auto;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.9s 0.8s forwards;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      opacity: 0; transform: translateY(20px);
+      animation: fadeUp 0.9s 1.1s forwards;
+    }
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+      padding: 1rem 2.4rem;
+      border: none; border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: var(--orange-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(212,98,42,0.4);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--cream);
+      padding: 1rem 2.4rem;
+      border: 1px solid rgba(245,239,230,0.35);
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 400;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; text-decoration: none;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      opacity: 0; animation: fadeUp 0.9s 1.6s forwards;
+    }
+    .hero-scroll span {
+      font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+
+    /* ─── SECTION COMMONS ─── */
+    section { padding: 6rem 3rem; }
+    .section-label {
+      font-size: 0.68rem; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--orange); font-weight: 400;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 300; line-height: 1.1;
+      color: var(--white);
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-sub {
+      font-size: 0.95rem; font-weight: 300; line-height: 1.75;
+      color: var(--text-muted); max-width: 500px;
+      margin-top: 1rem;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* ─── ESPECIALIDADES ─── */
+    .especialidades { background: var(--charcoal); }
+    .esp-header { margin-bottom: 3.5rem; }
+    .esp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+    .esp-card {
+      position: relative; border-radius: 4px;
+      overflow: hidden; aspect-ratio: 3/4;
+      cursor: pointer;
+    }
+    .esp-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.4,0,0.2,1);
+      filter: brightness(0.75);
+    }
+    .esp-card:hover img { transform: scale(1.08); filter: brightness(0.9); }
+    .esp-card-info {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,11,9,0.9) 0%, transparent 55%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 1.5rem;
+      transition: background 0.4s;
+    }
+    .esp-card:hover .esp-card-info {
+      background: linear-gradient(to top, rgba(212,98,42,0.75) 0%, transparent 60%);
+    }
+    .esp-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 400;
+      color: var(--white); letter-spacing: 0.02em;
+    }
+    .esp-card-tag {
+      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-top: 0.3rem;
+    }
+
+    /* ─── MENÚ ─── */
+    .menu-section { background: var(--black); }
+    .menu-header { margin-bottom: 3rem; }
+    .menu-tabs {
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid rgba(245,239,230,0.15);
+      color: var(--text-muted);
+      padding: 0.6rem 1.5rem;
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem; font-weight: 400;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      cursor: pointer; transition: all 0.3s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--white);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .menu-card {
+      background: var(--warm-dark);
+      border: 1px solid rgba(201,169,110,0.1);
+      border-radius: 4px; overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      display: none;
+    }
+    .menu-card.visible { display: block; }
+    .menu-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212,98,42,0.3);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .menu-card-img {
+      width: 100%; height: 180px;
+      object-fit: cover; display: block;
+    }
+    .menu-card-body { padding: 1.3rem; }
+    .menu-card-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+    .menu-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 400;
+      color: var(--white); line-height: 1.2;
+    }
+    .menu-card-price {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem; font-weight: 500;
+      color: var(--orange); white-space: nowrap;
+      margin-left: 0.8rem;
+    }
+    .menu-card-desc {
+      font-size: 0.8rem; font-weight: 300; line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    /* ─── POR QUÉ ELEGIRNOS ─── */
+    .why-section { background: var(--warm-dark); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem; margin-top: 3.5rem;
+    }
+    .why-card {
+      padding: 2.5rem 2rem;
+      border: 1px solid rgba(201,169,110,0.12);
+      border-radius: 4px;
+      background: rgba(255,255,255,0.02);
+      transition: all 0.4s;
+      position: relative; overflow: hidden;
+    }
+    .why-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--orange);
+      transform: scaleX(0);
+      transition: transform 0.4s;
+    }
+    .why-card:hover { transform: translateY(-5px); border-color: rgba(212,98,42,0.25); }
+    .why-card:hover::before { transform: scaleX(1); }
+    .why-icon {
+      font-size: 2.2rem; margin-bottom: 1.2rem;
+      display: block;
+    }
+    .why-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 400;
+      color: var(--white); margin-bottom: 0.7rem;
+    }
+    .why-desc {
+      font-size: 0.82rem; font-weight: 300; line-height: 1.75;
+      color: var(--text-muted);
+    }
+
+    /* ─── GALERÍA ─── */
+    .gallery-section { background: var(--black); padding-bottom: 6rem; }
+    .gallery-bento {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 240px);
+      gap: 0.8rem; margin-top: 3rem;
+    }
+    .g-item {
+      position: relative; overflow: hidden; border-radius: 3px;
+      cursor: pointer;
+    }
+    .g-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .g-item:nth-child(4) { grid-column: span 2; }
+    .g-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.4,0,0.2,1), filter 0.5s;
+      filter: brightness(0.8) saturate(0.9);
+    }
+    .g-item:hover img { transform: scale(1.06); filter: brightness(1) saturate(1.1); }
+    .g-item-overlay {
+      position: absolute; inset: 0;
+      background: rgba(212,98,42,0.0);
+      transition: background 0.4s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .g-item:hover .g-item-overlay { background: rgba(212,98,42,0.15); }
+    .g-item-overlay span {
+      font-size: 2rem; opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .g-item:hover .g-item-overlay span { opacity: 1; }
+
+    /* ─── TESTIMONIOS ─── */
+    .testimonios { background: var(--charcoal); }
+    .testimonios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem; margin-top: 3.5rem;
+    }
+    .test-card {
+      background: var(--warm-dark);
+      border: 1px solid rgba(201,169,110,0.1);
+      border-radius: 4px; padding: 2rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .test-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+    }
+    .test-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 3px; margin-bottom: 1rem; }
+    .test-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-style: italic; font-weight: 300;
+      color: var(--cream); line-height: 1.7; margin-bottom: 1.5rem;
+    }
+    .test-author { display: flex; align-items: center; gap: 0.9rem; }
+    .test-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      object-fit: cover; border: 2px solid rgba(201,169,110,0.3);
+    }
+    .test-name { font-size: 0.85rem; font-weight: 500; color: var(--white); }
+    .test-role { font-size: 0.72rem; font-weight: 300; color: var(--text-muted); margin-top: 0.15rem; }
+
+    /* ─── STATS ─── */
+    .stats-section {
+      background: var(--orange);
+      padding: 4rem 3rem;
+    }
+    .stats-grid {
+      display: flex; justify-content: center;
+      gap: 5rem; flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem; line-height: 1;
+      color: var(--white); letter-spacing: 0.05em;
+    }
+    .stat-label {
+      font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: rgba(255,255,255,0.7); margin-top: 0.5rem;
+    }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      background: var(--black);
+      text-align: center; padding: 7rem 3rem;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: 'KAZAN';
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 25vw; color: rgba(255,255,255,0.03);
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      white-space: nowrap; pointer-events: none;
+      letter-spacing: 0.1em;
+    }
+    .cta-label { color: var(--orange); }
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 300; line-height: 1.1;
+      color: var(--white); margin: 1rem 0 1.5rem;
+      max-width: 700px; margin-left: auto; margin-right: auto;
+    }
+    .cta-title em { font-style: italic; color: var(--gold); }
+    .cta-sub {
+      font-size: 0.95rem; font-weight: 300; line-height: 1.7;
+      color: var(--text-muted); margin-bottom: 2.5rem;
+    }
+    .btn-whatsapp {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      background: #25d366;
+      color: var(--white);
+      padding: 1.1rem 2.8rem;
+      border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; transition: all 0.3s;
+    }
+    .btn-whatsapp:hover {
+      background: #20ba58;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(37,211,102,0.35);
+    }
+    .btn-whatsapp svg { width: 20px; height: 20px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--charcoal);
+      border-top: 1px solid rgba(201,169,110,0.1);
+      padding: 4rem 3rem 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .footer-brand .nav-logo { font-size: 2.2rem; display: inline-block; margin-bottom: 1rem; }
+    .footer-desc {
+      font-size: 0.82rem; font-weight: 300; line-height: 1.75;
+      color: var(--text-muted); max-width: 260px;
+    }
+    .footer-social { display: flex; gap: 0.7rem; margin-top: 1.5rem; }
+    .social-btn {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,169,110,0.2);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); text-decoration: none; font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+    .social-btn:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+    .footer-col h4 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li {
+      font-size: 0.82rem; font-weight: 300;
+      color: var(--text-muted); margin-bottom: 0.6rem;
+      line-height: 1.5;
+    }
+    .footer-col a {
+      color: var(--text-muted); text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-col a:hover { color: var(--orange); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p {
+      font-size: 0.72rem; font-weight: 300;
+      color: rgba(154,143,132,0.6);
+    }
+    .footer-bottom a { color: var(--orange); text-decoration: none; }
+
+    /* ─── WHATSAPP FLOAT ─── */
+    .whatsapp-float {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 9000;
+      width: 58px; height: 58px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 5px 25px rgba(37,211,102,0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .whatsapp-float::before {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      background: #25d366;
+      opacity: 0.6;
+      animation: pulse 2.5s infinite;
+    }
+    .whatsapp-float svg { width: 28px; height: 28px; position: relative; z-index: 1; }
+    .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 10px 35px rgba(37,211,102,0.5); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.5; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.2); }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.6; }
+      70% { transform: scale(1.7); opacity: 0; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.4,0,0.2,1), transform 0.8s cubic-bezier(0.4,0,0.2,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 1.5rem; }
+      nav.scrolled { padding: 0.9rem 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 4rem 1.5rem; }
+      .gallery-bento {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 180px);
+      }
+      .g-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+      .g-item:nth-child(4) { grid-column: span 2; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid { gap: 2.5rem; }
+    }
+    @media (max-width: 600px) {
+      .hero-btns { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-secondary { width: 100%; max-width: 280px; text-align: center; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .gallery-bento { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .g-item, .g-item:nth-child(1), .g-item:nth-child(4) {
+        grid-column: span 1; grid-row: span 1; height: 220px;
+      }
+      .stats-grid { flex-direction: column; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-logo" href="#inicio">KA<span>Z</span>AN</a>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#especialidades">Especialidades</a></li>
+    <li><a href="#opiniones">Opiniones</a></li>
+    <li><a href="#contacto" class="nav-cta">Reservar</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#inicio" class="mm-link">Inicio</a>
+  <a href="#menu" class="mm-link">Menú</a>
+  <a href="#especialidades" class="mm-link">Especialidades</a>
+  <a href="#opiniones" class="mm-link">Opiniones</a>
+  <a href="#contacto" class="mm-link">Reservar</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-pretitle">✦ Santiago · Cocina de Autor · Desde 2018</p>
+    <h1 class="hero-title">El sabor que<br><em>define</em> la noche</h1>
+    <p class="hero-subtitle">Donde cada plato es una historia y cada visita se convierte en un recuerdo que no querrás olvidar.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/56912345678?text=Hola!%20Quiero%20reservar%20una%20mesa%20en%20KAZAN" class="btn-primary" target="_blank">Reservar Ahora</a>
+      <a href="#menu" class="btn-secondary">Ver Menú</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stats-grid container">
+    <div class="stat-item">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Años de experiencia</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12K</div>
+      <div class="stat-label">Comensales felices</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">48</div>
+      <div class="stat-label">Platos en el menú</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4.9</div>
+      <div class="stat-label">Calificación Google</div>
+    </div>
+  </div>
+</div>
+
+<!-- ESPECIALIDADES -->
+<section class="especialidades" id="especialidades">
+  <div class="container">
+    <div class="esp-header reveal">
+      <p class="section-label">Lo que nos define</p>
+      <h2 class="section-title">Nuestras <em>Especialidades</em></h2>
+      <p class="section-sub">Cinco mundos culinarios, un solo espacio. Cada categoría es una promesa de autenticidad.</p>
+    </div>
+    <div class="esp-grid">
+      <div class="esp-card reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&auto=format&fit=crop&q=80" alt="Hamburguesas" loading="lazy" />
+        <div class="esp-card-info">
+          <div class="esp-card-name">Burgers</div>
+          <div class="esp-card-tag">Smash · Gourmet · Clásicas</div>
+        </div>
+      </div>
+      <div class="esp-card reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=500&auto=format&fit=crop&q=80" alt="Sushi" loading="lazy" />
+        <div class="esp-card-info">
+          <div class="esp-card-name">Sushi</div>
+          <div class="esp-card-tag">Rolls · Nigiri · Fusion</div>
+        </div>
+      </div>
+      <div class="esp-card reveal reveal-delay-3">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&auto=format&fit=crop&q=80" alt="Pizzas" loading="lazy" />
+        <div class="esp-card-info">
+          <div class="esp-card-name">Pizzas</div>
+          <div class="esp-card-tag">Napolitana · Stone oven</div>
+        </div>
+      </div>
+      <div class="esp-card reveal reveal-delay-4">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&auto=format&fit=crop&q=80" alt="Cafetería" loading="lazy" />
+        <div class="esp-card-info">
+          <div class="esp-card-name">Café</div>
+          <div class="esp-card-tag">Specialty · Latte Art</div>
+        </div>
+      </div>
+      <div class="esp-card reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=500&auto=format&fit=crop&q=80" alt="Postres" loading="lazy" />
+        <div class="esp-card-info">
+          <div class="esp-card-name">Postres</div>
+          <div class="esp-card-tag">Artesanal · Sin gluten</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENÚ -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="menu-header reveal">
+      <p class="section-label">Nuestra carta</p>
+      <h2 class="section-title">El <em>Menú</em></h2>
+      <p class="section-sub">Ingredientes de temporada, preparados con técnica y servidos con pasión.</p>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="tab-btn active" data-cat="entradas">Entradas</button>
+      <button class="tab-btn" data-cat="principales">Platos Principales</button>
+      <button class="tab-btn" data-cat="bebidas">Bebidas</button>
+      <button class="tab-btn" data-cat="postres">Postres</button>
+    </div>
+    <div class="menu-grid" id="menuGrid">
+
+      <!-- ENTRADAS -->
+      <div class="menu-card visible" data-cat="entradas">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1541014741259-de529411b96a?w=500&auto=format&fit=crop&q=80" alt="Bruschetta" loading="lazy" />
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <div class="menu-card-name">Bruschetta al Fuego</div>
+            <div class="menu-card-price">$4.900</div>
+          </div>
+          <p class="menu-card-desc">Pan artesanal tostado, tomates cherry confitados, albahaca fresca y aceite de oliva extra virgen.</p>
+        </div>
+      </div>
+      <div class="menu-card visible" data-cat="entradas">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1625944230945-1b7dd3b949ab?w=500&auto=format&fit=crop&q=80" alt="Carpaccio" loading="lazy" />
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <div class="menu-card-name">Carpaccio de Wagyu</div>
+            <div class="menu-card-price">$9.200</div>
+          </div>
+          <p class="menu-card-desc">Láminas finas de res premium, rúcula silvestre, parmesano añejo y alcaparras fritas.</p>
+        </div>
+      </div>
+      <div class="menu-card visible" data-cat="entradas">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?w=500&auto=format&fit=crop&q=80" alt="Empanadas" loading="lazy" />
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <div class="menu-card-name">Empanadas Crujientes</div>
+            <div class="menu-card-price">$5.500</div>
+          </div>
+          <p class="menu-card-desc">Relleno de pino clásico con tres cortes de carne, aceitunas y huevo. Servidas con pebre casero.</p>
+        </div>
+      </div>
+
+      <!-- PRINCIPALES -->
+      <div class="menu-card" data-cat="principales">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&auto=format&fit=crop&q=80" alt="Burger" loading="lazy" />
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <div class="menu-card-name">KAZAN Smash Burger</div>
+            <div class="menu-card-price">$11.500</div>
+          </div>
+          <p class="menu-card-desc">Doble medallón smash, queso americano, salsa secreta, cebolla caramelizada y brioche artesanal.</p>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="principales">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=500&auto=format&fit=crop&q=80" alt="Sushi" loading="lazy" />
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <div class="menu-card-name">Roll Fuego Negro</div>
+            <div class="menu-card-price">$13.900</div>
+          </div>
+          <p class="menu-card-desc">Salmón sellado, palta, queso crema y arroz negro con reducción de soja y sriracha artesanal.</p>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="principales">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&auto=format&fit=crop&q=80" alt="Pizza" loading="lazy" />
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <div class="menu-card-name">Pizza Trufa Negra</div>
+            <div class="menu-card-price">$14.500</div>
+          </div>
+          <p class="menu-card-desc">Masa napolitana, crema de trufa, mozzarella di bufala, rúcula y virutas de parmesano añejo.</p>
+        </div>
+      </div>
+
+      <!-- BEBIDAS -->
+      <div class="menu-card" data-cat="bebidas">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&auto=format&fit=crop&q=80" alt="Café" loading="lazy" />
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <div class="menu-card-name">Flat White Signature</div>
+            <div class="menu-card-price">$3.200</div>
+          </div>
+          <p class="menu-card-desc">Doble shot de espresso con leche vaporizada micro-foam. Grain de origen etíope Yirgacheffe.</p>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="bebidas">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500&auto=format&fit=crop&q=80" alt="Cóctel" loading="lazy" />
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <div class="menu-card-name">Negroni KAZAN</div>
+            <div class="menu-card-price">$7.800</div>
+          </div>
+          <p class="menu-card-desc">Gin botánico, Campari, vermut rosso y twist de naranja. Servido en vaso Old Fashioned con hielo esférico.</p>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="bebidas">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1534353436294-0dbd4bdac845?w=500&auto=format&fit=crop&q=80" alt="Mocktail" loading="lazy" />
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <div class="menu-card-name">Maracuyá Sour</div>
+            <div class="menu-card-price">$5.400</div>
+          </div>
+          <p class="menu-card-desc">Maracuyá fresco, limón de pica, agua tónica premium y jarabe de romero. Sin alcohol.</p>
+        </div>
+      </div>
+
+      <!-- POSTRES -->
+      <div class="menu-card" data-cat="postres">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=500&auto=format&fit=crop&q=80" alt="Tiramisu" loading="lazy" />
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <div class="menu-card-name">Tiramisú Oscuro</div>
+            <div class="menu-card-price">$6.500</div>
+          </div>
+          <p class="menu-card-desc">Capas de mascarpone artesanal, bizcochuelo bañado en espresso y cacao belga 70% de origen.</p>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="postres">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500&auto=format&fit=crop&q=80" alt="Postre" loading="lazy" />
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <div class="menu-card-name">Lava Cake al Whisky</div>
+            <div class="menu-card-price">$7.200</div>
+          </div>
+          <p class="menu-card-desc">Volcán de chocolate amargo con centro fundente de whisky escocés, servido con helado de vainilla bourbon.</p>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="postres">
+        <img class="menu-card-img" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500&auto=format&fit=crop&q=80" alt="Cheesecake" loading="lazy" />
+        <div class="menu-card-body">
+          <div class="menu-card-top">
+            <div class="menu-card-name">Cheesecake de Frutos Rojos</div>
+            <div class="menu-card-price">$6.900</div>
+          </div>
+          <p class="menu-card-desc">Base de galleta de mantequilla, queso crema artesanal y coulis de frutos del bosque frescos de temporada.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ ELEGIRNOS -->
+<section class="why-section" id="nosotros">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Nuestros valores</p>
+      <h2 class="section-title">Por qué <em>KAZAN</em></h2>
+      <p class="section-sub">No somos solo un restaurante. Somos una promesa de experiencias que valen la pena.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal reveal-delay-1">
+        <span class="why-icon">🌿</span>
+        <div class="why-title">Ingredientes Frescos</div>
+        <p class="why-desc">Trabajamos directamente con productores locales. Todo lo que llega a tu plato fue seleccionado con las manos que cultivaron la tierra ese mismo día.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <span class="why-icon">⚡</span>
+        <div class="why-title">Delivery Express</div>
+        <p class="why-desc">Sabemos que el tiempo importa. Nuestro equipo de delivery lleva tu pedido caliente y bien presentado en menos de 30 minutos.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <span class="why-icon">🕯️</span>
+        <div class="why-title">Ambiente Único</div>
+        <p class="why-desc">Cada rincón de KAZAN fue pensado para crear el escenario perfecto. Desde una cita íntima hasta una celebración que recordarás siempre.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-4">
+        <span class="why-icon">⭐</span>
+        <div class="why-title">Atención Premium</div>
+        <p class="why-desc">Nuestro equipo no solo sirve, acompaña. Cada persona que cruza nuestra puerta merece sentirse la más importante del lugar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="gallery-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Galería</p>
+      <h2 class="section-title">Un vistazo a <em>KAZAN</em></h2>
+    </div>
+    <div class="gallery-bento reveal">
+      <div class="g-item">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&auto=format&fit=crop&q=80" alt="Restaurante" loading="lazy" />
+        <div class="g-item-overlay"><span>🍽️</span></div>
+      </div>
+      <div class="g-item">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&auto=format&fit=crop&q=80" alt="Plato" loading="lazy" />
+        <div class="g-item-overlay"><span>✨</span></div>
+      </div>
+      <div class="g-item">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&auto=format&fit=crop&q=80" alt="Interior" loading="lazy" />
+        <div class="g-item-overlay"><span>🕯️</span></div>
+      </div>
+      <div class="g-item">
+        <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800&auto=format&fit=crop&q=80" alt="Comida" loading="lazy" />
+        <div class="g-item-overlay"><span>🔥</span></div>
+      </div>
+      <div class="g-item">
+        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&auto=format&fit=crop&q=80" alt="Postre" loading="lazy" />
+        <div class="g-item-overlay"><span>🍰</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonios" id="opiniones">
+  <div class="container">
+    <div class="reveal" style="text-align:center; margin-bottom: 0.5rem;">
+      <p class="section-label">Lo que dicen de nosotros</p>
+      <h2 class="section-title">Opiniones <em>reales</em></h2>
+    </div>
+    <div class="testimonios-grid">
+      <div class="test-card reveal reveal-delay-1">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Vinimos a celebrar nuestro aniversario y fue una noche perfecta. El Roll Fuego Negro es absolutamente adictivo. El ambiente, el servicio, todo diez puntos."</p>
+        <div class="test-author">
+          <img class="test-avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="María José" loading="lazy" />
+          <div>
+            <div class="test-name">María José Fernández</div>
+            <div class="test-role">Google Review · 2 semanas atrás</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal reveal-delay-2">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"El smash burger más rico que he probado en Santiago, sin exagerar. El pan brioche hace toda la diferencia. Volvemos el próximo fin de semana sí o sí."</p>
+        <div class="test-author">
+          <img class="test-avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Tomás" loading="lazy" />
+          <div>
+            <div class="test-name">Tomás Reyes</div>
+            <div class="test-role">Google Review · 1 mes atrás</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal reveal-delay-3">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"El tiramisú oscuro debería ser patrimonio nacional. Y el Negroni KAZAN lo acompaña perfecto. Reservamos con anticipación pero valió cada minuto de espera."</p>
+        <div class="test-author">
+          <img class="test-avatar" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Valentina" loading="lazy" />
+          <div>
+            <div class="test-name">Valentina Morales</div>
+            <div class="test-role">Google Review · 3 semanas atrás</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contacto">
+  <div class="container" style="position:relative; z-index:1;">
+    <p class="section-label cta-label reveal">¿Listo para vivir la experiencia?</p>
+    <h2 class="cta-title reveal">Haz que tu próxima<br>comida sea <em>inolvidable</em></h2>
+    <p class="cta-sub reveal">Reserva tu mesa directamente por WhatsApp. Rápido, fácil y con confirmación inmediata.</p>
+    <a href="https://wa.me/56912345678?text=Hola!%20Quiero%20reservar%20una%20mesa%20en%20KAZAN%20%F0%9F%94%A5" class="btn-whatsapp reveal" target="_blank">
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M12.004 0C5.372 0 0 5.372 0 12.004c0 2.125.558 4.122 1.528 5.852L.057 23.943l6.248-1.638A11.944 11.944 0 0012.004 24C18.628 24 24 18.628 24 12.004 24 5.372 18.628 0 12.004 0zm0 21.818a9.814 9.814 0 01-5.003-1.366l-.359-.213-3.715.975.99-3.62-.233-.372A9.812 9.812 0 012.19 12.004c0-5.412 4.402-9.814 9.814-9.814 5.41 0 9.812 4.402 9.812 9.814 0 5.41-4.402 9.814-9.812 9.814z"/>
+      </svg>
+      Reservar por WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="nav-logo" href="#">KA<span>Z</span>AN</a>
+        <p class="footer-desc">Una experiencia gastronómica que va más allá del sabor. Cocina de autor en el corazón de Santiago desde 2018.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#" aria-label="Instagram">📸</a>
+          <a class="social-btn" href="#" aria-label="Facebook">👥</a>
+          <a class="social-btn" href="#" aria-label="TikTok">🎵</a>
+          <a class="social-btn" href="#" aria-label="Google">⭐</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Menú</h4>
+        <ul>
+          <li><a href="#menu">Entradas</a></li>
+          <li><a href="#menu">Platos Principales</a></li>
+          <li><a href="#menu">Bebidas</a></li>
+          <li><a href="#menu">Postres</a></li>
+          <li><a href="#menu">Menú del día</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Horarios</h4>
+        <ul>
+          <li>Lunes – Jueves</li>
+          <li>12:00 – 23:00</li>
+          <li style="margin-top:0.5rem;">Viernes – Sábado</li>
+          <li>12:00 – 01:00</li>
+          <li style="margin-top:0.5rem;">Domingo</li>
+          <li>12:00 – 22:00</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li>📍 Av. Providencia 1234<br>Santiago, Chile</li>
+          <li style="margin-top:0.7rem;">📞 +56 9 1234 5678</li>
+          <li style="margin-top:0.4rem;">✉️ hola@kazan.cl</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 KAZAN Cocina de Autor · Todos los derechos reservados</p>
+      <p>Diseñado con ❤️ para la gastronomía</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="whatsapp-float" href="https://wa.me/56912345678?text=Hola!%20Me%20interesa%20KAZAN%20%F0%9F%94%A5" target="_blank" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12.004 0C5.372 0 0 5.372 0 12.004c0 2.125.558 4.122 1.528 5.852L.057 23.943l6.248-1.638A11.944 11.944 0 0012.004 24C18.628 24 24 18.628 24 12.004 24 5.372 18.628 0 12.004 0zm0 21.818a9.814 9.814 0 01-5.003-1.366l-.359-.213-3.715.975.99-3.62-.233-.372A9.812 9.812 0 012.19 12.004c0-5.412 4.402-9.814 9.814-9.814 5.41 0 9.812 4.402 9.812 9.814 0 5.41-4.402 9.814-9.814 9.814z"/>
+  </svg>
+</a>
+
+<script>
+  // ── NAVBAR SCROLL ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // ── HAMBURGER ──
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  document.querySelectorAll('.mm-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // ── HERO BG PARALLAX ──
+  const heroBg = document.getElementById('heroBg');
+  heroBg.classList.add('loaded');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    heroBg.style.transform = `translateY(${y * 0.35}px) scale(1.05)`;
+  }, { passive: true });
+
+  // ── SCROLL REVEAL ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ── MENU TABS ──
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const menuCards = document.querySelectorAll('.menu-card');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.cat;
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      menuCards.forEach(card => {
+        const show = card.dataset.cat === cat;
+        card.classList.toggle('visible', show);
+        card.style.animation = show ? 'fadeUp 0.5s forwards' : '';
+      });
+    });
+  });
+
+  // ── SMOOTH SCROLL ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 70;
+        window.scrollTo({
+          top: target.getBoundingClientRect().top + window.scrollY - offset,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+
+  // ── COUNTER ANIMATION ──
+  function animateCounter(el, target, duration = 1500, isFloat = false) {
+    const start = performance.now();
+    const update = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = isFloat ? (eased * target).toFixed(1) : Math.floor(eased * target);
+      el.textContent = val + (el.dataset.suffix || '');
+      if (progress < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+  }
+
+  const statNums = document.querySelectorAll('.stat-num');
+  const statTargets = [6, 12000, 48, 4.9];
+  const statSuffixes = ['+', 'K', '', ''];
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        statNums.forEach((el, i) => {
+          const isK = statSuffixes[i] === 'K';
+          const isFloat = statTargets[i] % 1 !== 0;
+          const displayTarget = isK ? 12 : statTargets[i];
+          el.dataset.suffix = statSuffixes[i];
+          animateCounter(el, displayTarget, 1600, isFloat);
+        });
+        statsObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+  const statsSection = document.querySelector('.stats-section');
+  if (statsSection) statsObserver.observe(statsSection);
+</script>
+</body>
+</html>
